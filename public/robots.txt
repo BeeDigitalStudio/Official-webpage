@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bee-studio.example/sitemap.xml

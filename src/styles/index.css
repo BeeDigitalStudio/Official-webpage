@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #020202;
+  --color-charcoal: #0b0b09;
+  --color-charcoal-elevated: #12110e;
+  --color-emerald-core: #1f9a54;
+  --color-emerald-light: #2bc16d;
+  --color-honey: #e2b144;
+  --color-honey-soft: #f2ce6d;
+  --color-ivory: #f4f1e8;
+  --color-ivory-muted: #e5e0d2;
+  --color-soft-white: #f4f1e8;
+  --color-muted: #a6a298;
+  --color-ink: #080807;
+  --color-ink-muted: #4b4942;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-obsidian);
+    color: var(--color-soft-white);
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: var(--color-obsidian);
+    color: var(--color-soft-white);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-honey);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle organic grain texture overlay */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Matte black subtle honeycomb pattern inspired directly by BEE's emblem backing */
+.honeycomb-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cg fill='none' stroke='%23E2B144' stroke-opacity='0.055' stroke-width='0.9'%3E%3Cpath d='M28 66L0 50V18L28 2l28 16v32L28 66zm0 0v31M0 18L28 34l28-16'/%3E%3Cpath d='M0 82l28-16 28 16v32L28 130 0 114V82z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 97px;
+}
+
+/* Architectural hairline grid background */
+.grid-hairline {
+  background-image:
+    linear-gradient(to right, rgba(226, 177, 68, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 177, 68, 0.04) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Smooth reduced-motion fallback for CSS transitions */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
